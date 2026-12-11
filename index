@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendario de Adviento 2026 🎄</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --verde: #123f3c;
+    --verde-claro: #286e64;
+    --rojo: #a92f2b;
+    --dorado: #e9b95d;
+    --crema: #fff2d7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(circle at 20% 20%, #4a9288 0%, transparent 35%),
+        radial-gradient(circle at 80% 70%, #235e58 0%, transparent 40%),
+        linear-gradient(135deg, #0c3436, #276b65, #0d393b);
+    overflow-x: hidden;
+    color: white;
+}
+
+/* NIEVE ANIMADA */
+
+.snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.snowflake {
+    position: absolute;
+    top: -15px;
+    color: white;
+    opacity: .8;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* LUCES NAVIDEÑAS */
+
+.lights {
+    position: fixed;
+    top: 8px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.light {
+    width: 9px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffdc69;
+    box-shadow: 0 0 12px #ffe58a;
+    animation: blink 1.5s infinite alternate;
+}
+
+.light:nth-child(2n) {
+    background: #ff5555;
+    box-shadow: 0 0 12px #ff5555;
+    animation-delay: .5s;
+}
+
+.light:nth-child(3n) {
+    background: #80e5c1;
+    box-shadow: 0 0 12px #80e5c1;
+    animation-delay: .8s;
+}
+
+@keyframes blink {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+/* CONTENEDOR */
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 35px 15px 60px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* TITULO */
+
+.subtitle {
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: #f7d58a;
+    margin-bottom: 8px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(29px, 6vw, 48px);
+    color: #fff5dd;
+    text-shadow: 0 4px 12px #092e2d;
+}
+
+.year {
+    font-family: 'Playfair Display', serif;
+    color: #f5cd77;
+    font-size: 29px;
+    margin-top: 3px;
+}
+
+.intro {
+    margin: 12px auto 24px;
+    max-width: 450px;
+    color: #e4f5eb;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* DECORACIONES */
+
+.decoration {
+    position: absolute;
+    font-size: 65px;
+    top: 180px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 5px 5px #153b35);
+}
+
+.tree-left {
+    left: 0;
+}
+
+.ginger-right {
+    right: 0;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* CASITA */
+
+.house {
+    position: relative;
+    width: min(100%, 560px);
+    margin: 0 auto;
+    padding-top: 85px;
+}
+
+/* TECHO */
+
+.roof {
+    position: absolute;
+    top: 22px;
+    left: 4%;
+    width: 92%;
+    height: 155px;
+    background: linear-gradient(145deg, #d68b51, #a95637);
+    border: 8px solid #f7e8c6;
+    border-bottom: none;
+    border-radius: 100px 100px 12px 12px;
+    clip-path: polygon(50% 0%, 100% 65%, 100% 100%, 0 100%, 0 65%);
+    z-index: 0;
+}
+
+.roof::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 5%;
+    width: 90%;
+    height: 25px;
+    background: #fff8e8;
+    border-radius: 50%;
+    box-shadow: 0 8px 0 #f7e8c6;
+}
+
+/* PAREDES */
+
+.house-body {
+    position: relative;
+    width: 88%;
+    margin: auto;
+    min-height: 435px;
+    padding: 70px 15px 20px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #e9c38e 0px,
+            #e9c38e 25px,
+            #dba873 25px,
+            #dba873 50px
+        );
+    border: 7px solid #fff0d5;
+    border-radius: 20px 20px 12px 12px;
+    box-shadow:
+        0 12px 20px #092f30,
+        inset 0 0 20px #a15c3b;
+    z-index: 1;
+}
+
+/* FACHADA */
+
+.house-body::before {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: -12px;
+    right: -12px;
+    height: 22px;
+    background: #fff9eb;
+    border-radius: 50%;
+    box-shadow: 0 5px 0 #e8d5b4;
+}
+
+/* BANNER */
+
+.banner {
+    position: absolute;
+    top: -62px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    padding: 15px 8px;
+    background: linear-gradient(120deg, #87241e, #bd4a35, #87241e);
+    color: #ffe8b0;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(19px, 4vw, 27px);
+    line-height: 1.5;
+    border: 2px solid #e4b75f;
+    border-radius: 5px;
+    box-shadow: 0 6px 12px #552c20;
+    z-index: 5;
+}
+
+.banner small {
+    display: block;
+    font-size: 23px;
+}
+
+/* MENSAJE */
+
+.countdown {
+    background: #923b2c;
+    color: #ffe8ad;
+    padding: 8px;
+    border-radius: 30px;
+    font-size: 11px;
+    margin: 0 auto 14px;
+    width: fit-content;
+    max-width: 100%;
+    border: 1px solid #f5d48b;
+}
+
+/* CALENDARIO */
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+    position: relative;
+    z-index: 2;
+}
+
+.day {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    border: 2px solid #f8e0b7;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #f8d7be, #c58b70);
+    box-shadow: 0 4px 0 #865039;
+    cursor: pointer;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.day:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 8px 12px #693d30;
+}
+
+.day-number {
+    position: absolute;
+    top: 3px;
+    left: 4px;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    background: #a72828;
+    color: white;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    z-index: 2;
+}
+
+.day-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    font-size: clamp(22px, 5vw, 35px);
+    padding-top: 8px;
+}
+
+.day.locked {
+    filter: saturate(.65);
+}
+
+.day.locked::after {
+    content: "🔒";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #523d326e;
+    font-size: 21px;
+    z-index: 3;
+}
+
+.day.opened {
+    background: linear-gradient(145deg, #fff0b7, #e7bd65);
+    border-color: #fff4c4;
+}
+
+.day.opened .day-icon {
+    filter: drop-shadow(0 2px 2px #9c662e);
+}
+
+.day.opened::after {
+    content: "✨";
+    position: absolute;
+    right: 3px;
+    bottom: 1px;
+    font-size: 13px;
+}
+
+/* BASE DE LA CASITA */
+
+.house-base {
+    width: 95%;
+    margin: -3px auto 0;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff1d8;
+    box-shadow: 0 5px 0 #c58d5e, 0 10px 15px #092e2b;
+    position: relative;
+    z-index: 3;
+}
+
+/* DECORACIONES INFERIORES */
+
+.footer-decor {
+    margin-top: 30px;
+    font-size: 30px;
+    letter-spacing: 10px;
+}
+
+.footer-text {
+    margin-top: 12px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #f7d58a;
+    font-size: 18px;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: #071d1dcc;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    background: linear-gradient(145deg, #fff5df, #f4d9ae);
+    color: #68412d;
+    padding: 35px 25px;
+    border-radius: 20px;
+    text-align: center;
+    border: 5px solid #b23c30;
+    box-shadow: 0 0 30px #0008;
+    animation: appear .4s ease;
+}
+
+@keyframes appear {
+    from { transform: scale(.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-icon {
+    font-size: 65px;
+    margin-bottom: 12px;
+}
+
+.modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    color: #a52d27;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.modal-content p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.close {
+    position: absolute;
+    top: 8px;
+    right: 14px;
+    border: none;
+    background: none;
+    font-size: 27px;
+    color: #a52d27;
+    cursor: pointer;
+}
+
+.close-button {
+    margin-top: 20px;
+    padding: 11px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #a52d27;
+    color: white;
+    font-family: inherit;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.close-button:hover {
+    background: #76211d;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 480px) {
+    .container {
+        padding: 35px 8px 45px;
+    }
+
+    .decoration {
+        font-size: 40px;
+        top: 175px;
+    }
+
+    .house {
+        padding-top: 75px;
+    }
+
+    .house-body {
+        width: 94%;
+        padding: 65px 8px 17px;
+        min-height: 350px;
+    }
+
+    .calendar {
+        gap: 6px;
+    }
+
+    .day {
+        border-width: 1px;
+    }
+
+    .day-number {
+        width: 18px;
+        height: 18px;
+        font-size: 9px;
+    }
+
+    .day.locked::after {
+        font-size: 17px;
+    }
+
+    .roof {
+        height: 125px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow" id="snow"></div>
+
+<div class="lights">
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+</div>
+
+<main class="container">
+
+    <div class="subtitle">✦ UNA NAVIDAD MÁGICA ✦</div>
+
+    <h1>Calendario de Adviento</h1>
+
+    <div class="year">2026</div>
+
+    <p class="intro">
+        La magia de la Navidad está en los pequeños detalles.
+        Abre cada ventanita y descubre una sorpresa especial.
+    </p>
+
+    <div class="decoration tree-left">🎄</div>
+    <div class="decoration ginger-right">🍭</div>
+
+    <section class="house">
+
+        <div class="roof"></div>
+
+        <div class="banner">
+            Calendario de Adviento
+            <small>2026</small>
+        </div>
+
+        <div class="house-body">
+
+            <div class="countdown" id="countdown">
+                ✨ 25 días de magia navideña ✨
+            </div>
+
+            <div class="calendar" id="calendar"></div>
+
+        </div>
+
+        <div class="house-base"></div>
+
+    </section>
+
+    <div class="footer-decor">
+        🎁 ❄️ 🎅 🦌 ❄️ 🎁
+    </div>
+
+    <p class="footer-text">
+        Que nunca se apague la magia de la Navidad ✨
+    </p>
+
+</main>
+
+<!-- VENTANA DE SORPRESAS -->
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal()">×</button>
+
+        <div class="modal-icon" id="modalIcon">🎄</div>
+
+        <h2 id="modalTitle">¡Sorpresa!</h2>
+
+        <p id="modalMessage"></p>
+
+        <button class="close-button" onclick="closeModal()">
+            Cerrar ❤️
+        </button>
+
+    </div>
+</div>
+
+<script>
+
+// COPOS DE NIEVE
+
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 65; i++) {
+    const flake = document.createElement("span");
+
+    flake.className = "snowflake";
+    flake.innerHTML = "❄";
+
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.fontSize = (8 + Math.random() * 13) + "px";
+    flake.style.animationDuration = (5 + Math.random() * 10) + "s";
+    flake.style.animationDelay = (Math.random() * 10) + "s";
+
+    snow.appendChild(flake);
+}
+
+// SORPRESAS DEL CALENDARIO
+
+const surprises = [
+    {icon:"🎄", title:"Día 1", message:"Que esta Navidad llene tu corazón de esperanza y alegría."},
+    {icon:"🎁", title:"Día 2", message:"El mejor regalo siempre será compartir momentos con quienes queremos."},
+    {icon:"⭐", title:"Día 3", message:"Nunca dejes de brillar. Eres una persona especial."},
+    {icon:"☃️", title:"Día 4", message:"Que nunca falten las sonrisas en tu vida."},
+    {icon:"❤️", title:"Día 5", message:"La Navidad es amor, unión y pequeños momentos inolvidables."},
+    {icon:"🕯️", title:"Día 6", message:"Que la luz de la Navidad ilumine cada uno de tus pasos."},
+    {icon:"🎅", title:"Día 7", message:"Hoy es un buen día para regalar una sonrisa."},
+    {icon:"🍬", title:"Día 8", message:"Que tu vida tenga dulces momentos y muchas alegrías."},
+    {icon:"🔔", title:"Día 9", message:"Que las campanas anuncien nuevas oportunidades y bendiciones."},
+    {icon:"🦌", title:"Día 10", message:"Sigue adelante con ilusión y nunca pierdas la esperanza."},
+    {icon:"❄️", title:"Día 11", message:"Que cada día tenga algo bonito que agradecer."},
+    {icon:"🌟", title:"Día 12", message:"La magia está en creer, compartir y amar."},
+    {icon:"🎀", title:"Día 13", message:"Un pequeño detalle puede convertirse en un recuerdo inolvidable."},
+    {icon:"🍪", title:"Día 14", message:"Disfruta los pequeños placeres de la vida."},
+    {icon:"🎄", title:"Día 15", message:"Que la paz y la felicidad acompañen siempre tu hogar."},
+    {icon:"🧸", title:"Día 16", message:"Nunca pierdas esa alegría que hace especial tu esencia."},
+    {icon:"🎁", title:"Día 17", message:"Regala amor, tiempo y buenos momentos."},
+    {icon:"🕊️", title:"Día 18", message:"Que la paz de Dios habite en tu corazón."},
+    {icon:"🌠", title:"Día 19", message:"Nunca dejes de soñar. Los mejores momentos pueden estar por llegar."},
+    {icon:"⭐", title:"Día 20", message:"Que cada estrella te recuerde que siempre hay motivos para agradecer."},
+    {icon:"❤️", title:"Día 21", message:"Ama mucho, abraza fuerte y disfruta a tus seres queridos."},
+    {icon:"🔔", title:"Día 22", message:"La felicidad también se encuentra en compartir."},
+    {icon:"🎅", title:"Día 23", message:"¡La Navidad está cada vez más cerca! Que la ilusión nunca termine."},
+    {icon:"🎄", title:"Día 24", message:"Que esta Nochebuena esté llena de amor, paz y unión familiar."},
+    {icon:"👑", title:"Día 25", message:"¡Feliz Navidad! Que el nacimiento de Jesús renueve tu fe y llene tu hogar de bendiciones. ❤️"}
+];
+
+const icons = [
+    "🎄","🎁","⭐","☃️","❤️",
+    "🕯️","🎅","🍬","🔔","🦌",
+    "❄️","🌟","🎀","🍪","🎄",
+    "🧸","🎁","🕊️","🌠","⭐",
+    "❤️","🔔","🎅","🎄","👑"
+];
+
+const calendar = document.getElementById("calendar");
+
+const currentDate = new Date();
+const currentYear = 2026;
+
+const isCurrentYear = currentDate.getFullYear() === currentYear;
+const currentDay = isCurrentYear ? currentDate.getDate() : 0;
+const currentMonth = isCurrentYear ? currentDate.getMonth() : 0;
+
+// CREAR LAS 25 VENTANITAS
+
+for (let i = 1; i <= 25; i++) {
+
+    const day = document.createElement("button");
+
+    day.className = "day";
+
+    day.innerHTML = `
+        <span class="day-number">${i}</span>
+        <span class="day-icon">${icons[i-1]}</span>
+    `;
+
+    // Solo se abren los días que ya llegaron
+    if (currentMonth === 11 && i <= currentDay) {
+        day.classList.add("opened");
+    } else {
+        day.classList.add("locked");
+    }
+
+    day.addEventListener("click", () => {
+
+        if (currentMonth !== 11 || i > currentDay) {
+            showModal(
+                "🔒",
+                "¡Todavía no!",
+                "Esta ventanita aún guarda su sorpresa. Vuelve el día " + i + " de diciembre. ¡La magia necesita paciencia! 🎄"
+            );
+            return;
+        }
+
+        const surprise = surprises[i-1];
+
+        day.classList.add("opened");
+
+        showModal(
+            surprise.icon,
+            surprise.title + " de diciembre",
+            surprise.message
+        );
+
+    });
+
+    calendar.appendChild(day);
+}
+
+// MODAL
+
+function showModal(icon, title, message) {
+    document.getElementById("modalIcon").textContent = icon;
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalMessage").textContent = message;
+
+    document.getElementById("modal").classList.add("show");
+}
+
+function closeModal() {
+    document.getElementById("modal").classList.remove("show");
+}
+
+// CERRAR AL TOCAR FUERA
+
+document.getElementById("modal").addEventListener("click", function(e) {
+    if (e.target === this) {
+        closeModal();
+    }
+});
+
+// MENSAJE SEGÚN LA FECHA
+
+const countdown = document.getElementById("countdown");
+
+if (currentMonth === 11 && currentDay <= 25) {
+    countdown.textContent = "✨ ¡Faltan " + (25-currentDay) + " días para Navidad! ✨";
+} else if (currentMonth === 11 && currentDay > 25) {
+    countdown.textContent = "🎄 ¡Feliz Navidad! Disfruta la magia ✨";
+} else {
+    countdown.textContent = "🎁 ¡25 días llenos de magia navideña! 🎁";
+}
+
+</script>
+
+</body>
+</html>
